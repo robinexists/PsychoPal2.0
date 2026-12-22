@@ -4,7 +4,7 @@
   "2026-12-14",
   "2026-12-20"
  ],
- "started": "2026-12-22T15:49:11",
+ "started": "2026-12-22T15:54:52",
  "preferences": {
   "liked": 0,
   "disliked": 0,
@@ -12,14 +12,15 @@
   "synced": false
  },
  "stage_seconds": {
-  "papers": 98.1,
-  "buzz": 50.9,
-  "buzz_discover": 14.6,
-  "wider": 17.4,
-  "trials": 0.1,
-  "catchup": 2.2,
-  "tools": 16.0,
-  "opportunities": 34.0,
+  "papers": 103.2,
+  "buzz": 49.2,
+  "buzz_preclinical": 14.5,
+  "buzz_discover": 13.7,
+  "wider": 16.7,
+  "trials": 0.2,
+  "catchup": 3.3,
+  "tools": 17.7,
+  "opportunities": 41.3,
   "summarise": 0.1,
   "opportunities_finalise": 0.0,
   "archive": 0.2
@@ -32,7 +33,7 @@
   "sources": {
    "pubmed": {
     "hits": 1606,
-    "seconds": 40.7,
+    "seconds": 43.4,
     "queries": 47,
     "query_errors": [],
     "per_group": {
@@ -87,7 +88,7 @@
    },
    "europepmc": {
     "hits": 1761,
-    "seconds": 18.5,
+    "seconds": 28.1,
     "queries": 49,
     "query_errors": [],
     "per_group": {
@@ -140,7 +141,7 @@
    },
    "openalex": {
     "hits": 1084,
-    "seconds": 34.5,
+    "seconds": 31.3,
     "queries": 23,
     "query_errors": [],
     "per_group": {
@@ -172,7 +173,7 @@
    },
    "biorxiv": {
     "hits": 254,
-    "seconds": 49.3,
+    "seconds": 51.7,
     "per_category": {
      "neuroscience": 241,
      "pharmacology_and_toxicology": 13
@@ -182,7 +183,7 @@
    },
    "medrxiv": {
     "hits": 70,
-    "seconds": 7.0,
+    "seconds": 4.9,
     "per_category": {
      "psychiatry_and_clinical_psychology": 21,
      "neurology": 38,
@@ -194,7 +195,7 @@
    },
    "arxiv": {
     "hits": 77,
-    "seconds": 6.1,
+    "seconds": 6.2,
     "per_category": {
      "q-bio.NC": 37,
      "q-bio.QM": 40
@@ -225,11 +226,16 @@
    "wider": 0,
    "tools": 0
   },
-  "seconds": 98.0
+  "seconds": 103.1
  },
  "buzz": {
   "checked": 25,
   "with_chatter": 5,
+  "errors": 0
+ },
+ "buzz_preclinical": {
+  "checked": 8,
+  "kept": 0,
   "errors": 0
  },
  "buzz_discover": {
@@ -288,7 +294,7 @@
   "tool_repo": 2,
   "trial": 2
  },
- "finished": "2026-12-22T15:53:05",
+ "finished": "2026-12-22T15:59:12",
  "health": [],
  "alerts": [],
  "claude": {
