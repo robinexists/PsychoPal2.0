@@ -47,7 +47,8 @@ DEFAULT_CATCHUP = ["psilocybin depression", "psychedelic neuroplasticity", "sero
                    "entropic brain psychedelics", "DMT EEG", "LSD fMRI connectivity", "TMS-EEG cortical excitability", "PET kinetic modelling",
                    "interoception brain", "predictive processing psychedelics", "integrated information decomposition brain",
                    "aperiodic EEG excitation inhibition", "cortical travelling waves", "synaptic density SV2A PET", "MDMA-assisted therapy PTSD",
-                   "dynamic causal modelling EEG", "brain criticality", "ayahuasca brain", "psychedelic mystical experience"]
+                   "dynamic causal modelling EEG", "brain criticality", "ayahuasca brain", "psychedelic mystical experience",
+                   "inflammation depression cytokines", "microglia stress behaviour"]
 
 def catchup(settings, week, prof_texts=None):
     cfg = load_config()

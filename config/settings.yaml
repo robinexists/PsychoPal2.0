@@ -16,6 +16,7 @@ stream_quota:
   bio_psychiatry: [3, 5]      # depression, addiction, PTSD: mainly preclinical, plus key human biology
   neurodynamics: [2, 5]       # neural dynamics & computational neuroscience
   brain_body: [2, 4]          # brain–body coupling
+  pni: [1, 4]                 # psychoneuroimmunology: inflammation, cytokines, microglia and the brain/mental health
 min_per_stream: 2           # for any topic not listed in stream_quota
 max_per_stream: 8
 min_paper_score: 4.0

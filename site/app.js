@@ -10,6 +10,7 @@ const STREAMS = {
   bio_psychiatry:   {label: "Biological psychiatry",      c: "#d6457a", i: "✚"},
   neurodynamics:    {label: "Neural dynamics & computational neuroscience", short: "Dynamics & comp neuro", c: "#2f86d0", i: "∿"},
   brain_body:       {label: "Brain–body coupling",        c: "#e0604a", i: "♥︎"},
+  pni:              {label: "Psychoneuroimmunology",      c: "#16a34a", i: "❖"},
   comp_neuro:       {label: "Neural dynamics & computational neuroscience", short: "Dynamics & comp neuro", c: "#2f86d0", i: "∑"},
   neuroscience:     {label: "Neuroscience",               c: "#5b6fd6", i: "✧"},
   wider:            {label: "Wider science",              c: "#64748b", i: "✦"},

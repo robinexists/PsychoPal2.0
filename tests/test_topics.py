@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pytest
 from psychopal import scoring, papers
 
-RANKED = ["psychedelics", "neuroimaging", "neuropsychopharm", "bio_psychiatry", "neurodynamics", "brain_body"]
+RANKED = ["psychedelics", "neuroimaging", "neuropsychopharm", "bio_psychiatry", "neurodynamics", "brain_body", "pni"]
 
 @pytest.fixture(scope="module")
 def cfg():
@@ -28,7 +28,7 @@ def test_streams_in_order_of_importance(cfg):
     ("Ketamine versus psilocybin for treatment-resistant depression",
      "A randomized trial comparing ketamine and psilocybin.", "psychedelics"),
     ("Ketamine reduces suicidal ideation within hours",
-     "Ketamine is a rapid-acting antidepressant; like psychedelics it may act on plasticity. Patients received ketamine.", "neuropsychopharm"),
+     "Ketamine is a rapid-acting antidepressant; like psychedelics it may act on plasticity. Patients received ketamine.", "psychedelics"),
     ("Cannabidiol modulates striatal dopamine release measured with PET",
      "Cannabidiol reduced [11C]raclopride binding in the striatum of healthy volunteers.", "neuropsychopharm"),
     ("Chronic social defeat stress induces anhedonia via ventral hippocampal circuits in mice",
@@ -60,7 +60,7 @@ def test_select_fills_minimums_and_respects_maximums(cfg):
                          "matched": [], "modality": "", "named": [], "_av": {f"{s}{i}": 1.0}, "_tv": {f"{s}{i}": 1.0}})
     settings = {"papers_total": 25, "top_for_you": 5, "min_paper_score": 4.0,
                 "stream_quota": {"psychedelics": [7, 10], "neuroimaging": [4, 7], "neuropsychopharm": [3, 6], "bio_psychiatry": [3, 5],
-                                 "neurodynamics": [2, 5], "brain_body": [2, 4]}}
+                                 "neurodynamics": [2, 5], "brain_body": [2, 4], "pni": [1, 4]}}
     chosen, *_ = papers.select(cfg, pool, settings)
     n = {s: sum(1 for x in chosen if x["stream"] == s) for s in RANKED}
     assert len(chosen) == 25

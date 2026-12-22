@@ -4,15 +4,18 @@ A weekly, phone-friendly feed that keeps you on top of:
 
 - **Papers** in 6 topics, in order of importance (papers per week, minimum–maximum):
   1. **Psychedelic research** (7–10): every aspect of the field, including clinical, preclinical, imaging, pharmacology and chemistry,
-     experience and phenomenology, safety, epidemiology, policy and ethics. Any paper with a psychedelic in its title goes here.
+     experience and phenomenology, safety, epidemiology, policy and ethics, plus ketamine and esketamine. Any paper with a psychedelic
+     or ketamine in its title goes here.
   2. **Neuroimaging & brain stimulation** (4–7): technical EEG/MEG, fMRI, PET and MRI methods; TMS, TMS-EEG, tDCS/tACS, ultrasound, DBS.
-  3. **Neuropsychopharmacology** (3–6): ketamine, stimulants (cocaine, amphetamine, methylphenidate), cannabis, serotonin PET and
-     other psychopharmacology.
+  3. **Neuropsychopharmacology** (3–6): other rapid-acting antidepressants (nitrous oxide, zuranolone), stimulants (cocaine,
+     amphetamine, methylphenidate), cannabis, serotonin PET and other psychopharmacology.
   4. **Biological psychiatry** (3–5): depression, addiction and PTSD, mainly preclinical (stress, fear and drug-seeking models),
      plus key human biology (biomarkers, genetics, post-mortem, imaging).
   5. **Neural dynamics & computational neuroscience** (2–5): EEG complexity, criticality, waves, aperiodic activity, information
      theory, whole-brain and neural-mass models, DCM, computational psychiatry.
   6. **Brain–body coupling** (2–4): heart, breath and gut rhythms and the brain; interoception.
+  7. **Psychoneuroimmunology** (1–4): inflammation, cytokines, microglia and neuroinflammation in relation to the brain, stress
+     and mental health, including immune effects of psychedelics, ketamine and antidepressants.
 
   About 25 a week: a pinned "Top 5 for you", then each topic's minimum (one paper per sub-area first, e.g. ketamine, stimulants,
   cannabis), then the best of the rest. Higher topics get a small ranking bonus, so the Top 5 also leans towards psychedelics. A variety
