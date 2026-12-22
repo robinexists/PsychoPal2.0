@@ -16,7 +16,7 @@ def test_last_week(today, week):
 
 def _site(*weeks):
     def get(url, **kw):
-        assert url == "https://alternativestates.github.io/PsychoPal/data/index.json"
+        assert url == "https://robinexists.github.io/PsychoPal2.0/data/index.json"
         return types.SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"weeks": [{"week": w} for w in weeks]})
     return get
 
