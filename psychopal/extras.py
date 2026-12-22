@@ -122,6 +122,29 @@ def buzz(papers, start, settings):
     log(f"buzz: {hits}/{checked} papers have chatter ({len(errors)} errors)")
     return {"checked": checked, "with_chatter": hits, "errors": len(errors)}
 
+def buzz_preclinical(reserve, start, settings):
+    """Preclinical papers that missed the cut because of the preclinical penalty come back if people are talking about them."""
+    n, need = settings.get("preclinical_buzz_max", 3), settings.get("preclinical_buzz_min_posts", 2)
+    if not n or not reserve:
+        return [], {"checked": 0, "kept": 0}
+    errors, out, checked = [], [], 0
+    import time
+    chatter.DEADLINE = time.time() + settings.get("preclinical_buzz_max_seconds", 90)
+    for c in reserve:
+        if len(out) >= n or time.time() > chatter.DEADLINE:
+            break
+        try:
+            r = chatter.check(c, str(start), errors)
+        except Exception as e:
+            errors.append(str(e)); continue
+        checked += 1
+        hn_pts = sum(h["points"] for h in r["hn"])
+        if r["bsky_human_posters"] >= need or hn_pts >= 20:
+            note = f"{r['bsky_human_posters']} people posted on Bluesky" + (f"; {hn_pts} points on Hacker News" if hn_pts else "")
+            out.append({**c, "reason": "BEING DISCUSSED", "buzz": {"score": r["buzz"], "posts": r["bsky_human_posters"], "hn": hn_pts, "note": note}})
+    log(f"buzz-preclinical: {checked}/{len(reserve)} checked, {len(out)} brought back ({len(errors)} errors)")
+    return out, {"checked": checked, "kept": len(out), "errors": len(errors)}
+
 DOI_IN_URL = re.compile(r"(10\.\d{4,9}/[^\s?#]+)")
 def buzz_discover(start, settings, week, chosen_dois):
     """Papers being discussed on Bluesky that the database search did not pick, kept only if they match the profile."""

@@ -34,6 +34,9 @@ trials_max: 5               # newly registered psychedelic trials (ClinicalTrial
 catchup_per_week: 2         # older, highly cited must-reads
 buzz_top: 30                # how many of the week's papers to check on Bluesky / Hacker News
 buzz_discover: 3            # extra "being discussed" papers found on Bluesky (0 = off)
+preclinical_buzz_check: 8   # animal / in vitro papers rank lower (queries.json scoring.preclinical_penalty); the best ones that missed
+preclinical_buzz_max: 3     # the cut are checked for buzz and up to this many come back as "Being discussed" cards (0 = off)
+preclinical_buzz_min_posts: 2   # people posting about it on Bluesky (or 20+ points on Hacker News)
 
 # Opportunities (funding, conferences, training): a card when an entry is new, its page changes, or UKRI posts a matching call
 deadlines: false            # true = deadline countdown cards, "Upcoming deadlines" strip and days-left badges (off: deadlines live in your calendar)

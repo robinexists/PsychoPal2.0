@@ -25,6 +25,28 @@ NEURO_TOOL_RE = re.compile(r"\bbrains?\b|\bneur|\bcortex\b|\bcortical\b|\beeg\b|
                            r"\bconnectom|\belectrophysiolog|\bmagnetoencephalograph|\belectroencephalograph|\bintracranial|\bwhite matter\b|"
                            r"\bgr[ae]y matter\b|\btractograph|\bspinal cord\b", re.I)
 HUMAN_RE = re.compile(r"\bhuman|participants|patients|volunteers|\bpeople\b|healthy (adults|controls)|clinical", re.I)
+# Preclinical (animal / in vitro) studies rank below human studies (scoring.preclinical_penalty). The best ones that miss the cut are
+# checked for buzz after selection and come back as "Being discussed" cards if people are talking about them (extras.buzz_preclinical).
+PRECLIN_RE = re.compile(r"\bmice\b|\bmouse\b|\brats?\b|\brodents?\b|murine|zebrafish|drosophila|c\. elegans|caenorhabditis|"
+                        r"\bmacaques?\b|\bmarmosets?\b|non-?human primates?|\brhesus\b|\bpiglets?\b|\bpigs\b|\bsheep\b|organoids?|"
+                        r"cell cultures?|cultured (neurons|cells|astrocytes|microglia)|cell lines?|\bin vitro\b|\bex vivo\b|brain slices?|"
+                        r"knock-?out|transgenic|wild-?type|\bc57bl|sprague|wistar|\bdams?\b|\bpups\b|"
+                        r"(depressi(on|ve)|anxiety|despair|anhedoni[ac]|addiction|compulsive)-like", re.I)
+DATASET_TITLE_RE = re.compile(r"^\s*(replicat\w* )?data(set)? (for|from)\b", re.I)   # "Replication data for: <article>" deposits
+HUMAN_STUDY_RE = re.compile(r"\bparticipants\b|\bpatients\b|\bvolunteers\b|healthy (adults|controls|subjects|individuals)|"
+                            r"\bhuman (subjects|participants|volunteers|cohort)|\bin humans\b|\bmen and women\b|\bclinical trial|"
+                            r"\brandomi[sz]ed\b|\bcohort\b|post-?mortem|\bpeople\b", re.I)
+
+def is_preclinical(r):
+    """An animal or in vitro study: an animal/cell term in the title, or more animal/cell than human-study terms in the abstract,
+    and no human-study term in the title."""
+    t, a = r.get("title") or "", r.get("abstract") or ""
+    if HUMAN_STUDY_RE.search(t):
+        return False
+    if PRECLIN_RE.search(t):
+        return True
+    n = len(PRECLIN_RE.findall(a))
+    return n >= 2 and n > len(HUMAN_STUDY_RE.findall(a))
 # A Tools & methods card must be ABOUT a tool or method: mentioning "an analysis pipeline" or "open-source" software in a findings
 # paper is not enough. Software words in the title always count; method words or a code link only when the title states no finding.
 TOOL_TITLE_RE = re.compile(r"\b(toolbox|toolkit|tools?|open[- ]source|software|packages?|library|pipelines?|platform|framework|plug-?in|"
@@ -290,7 +312,7 @@ def score_record(cfg, r, prof, start=None):
         parts["low_type"] = sc["low_type_penalty"]
     if cfg["_eng"] and cfg["_eng"].search(text) and not any(g.startswith("psychedelic") for g in gs):
         parts["engineering"] = sc["engineering_penalty"]
-    if any(x in (r.get("venue") or "").lower() for x in sc.get("repository_venues", [])):
+    if any(x in (r.get("venue") or "").lower() for x in sc.get("repository_venues", [])) or DATASET_TITLE_RE.search(r.get("title") or ""):
         parts["repository"] = sc["repository_penalty"]
     if start is not None:
         try:
@@ -311,6 +333,8 @@ def score_record(cfg, r, prof, start=None):
             gs.pop(g)
     kw = sum(v * (decay[i] if i < len(decay) else decay[-1]) for i, v in enumerate(sorted(gs.values(), reverse=True)))
     parts["keywords"] = round(kw, 2)
+    if sc.get("preclinical_penalty") and is_preclinical(r):
+        parts["preclinical"] = sc["preclinical_penalty"]
     if is_case_report(r):
         parts["case_report"] = sc.get("case_report_penalty", -4.0)
     elif is_narrative_review(r) and not venue_bonus(cfg, r.get("venue")):

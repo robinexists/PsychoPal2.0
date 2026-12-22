@@ -255,10 +255,15 @@ def run(start, end, settings, user_state=None, want=None, outdir=None, reuse_raw
         except Exception as e:      # never let the optional Claude step break the paper selection
             log(f"papers: adjust failed ({type(e).__name__}: {e}); script ranking only")
     papers, tool_papers, wider, n_similar = select(cfg, scored, settings)
+    # preclinical papers that would have qualified without the preclinical penalty but missed the cut: checked for buzz later
+    picked = {x["id"] for x in papers + tool_papers}
+    reserve = [x for x in sorted(scored, key=lambda x: -x["score"]) if x["id"] not in picked and x["stream"]
+               and x["stream"] not in SIDE_STREAMS and "preclinical" in x["score_parts"]
+               and x["score"] - x["score_parts"]["preclinical"] >= settings.get("min_paper_score", 4.0)][: settings.get("preclinical_buzz_check", 8)]
     if adjust:
         now, title = {x["id"] for x in papers}, {x["id"]: x["title"][:90] for x in scored}
         moves = {"in": [title[i] for i in now - base], "out": [title[i] for i in base - now]}
-    for x in papers + tool_papers:
+    for x in papers + tool_papers + reserve:
         x["why_picked"] = why_picked(cfg, x, recs[x["id"]], prof)
     for x in tool_papers:
         m = GITHUB_RE.search(recs[x["id"]].get("abstract") or "")
@@ -282,7 +287,8 @@ def run(start, end, settings, user_state=None, want=None, outdir=None, reuse_raw
                                                           "profile_sim", "claude_rating")}, ensure_ascii=False) + "\n")
     log(f"papers: {len(raw)} raw -> {len(merged)} merged -> {len(scored)} scored -> {len(papers)} selected + {len(tool_papers)} tool papers "
         f"({n_similar} skipped as too similar; {len(wider)} wider-science candidates)")
-    return {"papers": papers, "tool_papers": tool_papers, "wider": wider, "stats": stats, "cfg_streams": cfg["streams"]}
+    return {"papers": papers, "tool_papers": tool_papers, "wider": wider, "preclinical_reserve": reserve, "stats": stats,
+            "cfg_streams": cfg["streams"]}
 
 if __name__ == "__main__":
     import argparse

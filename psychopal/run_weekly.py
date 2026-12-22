@@ -187,6 +187,11 @@ def main():
         b = stage("buzz", health, stats, extras.buzz, [c for c in cards if c["kind"] == "paper"], start, settings)
         if b:
             stats["buzz"] = b
+        if res and res.get("preclinical_reserve"):
+            pc = stage("buzz_preclinical", health, stats, extras.buzz_preclinical, res["preclinical_reserve"], start, settings)
+            if pc:
+                cards += pc[0]; stats["buzz_preclinical"] = pc[1]
+                chosen_dois |= {c.get("doi") for c in pc[0] if c.get("doi")}
         d = stage("buzz_discover", health, stats, extras.buzz_discover, start, settings, week, chosen_dois)
         if d:
             cards += d[0]; stats["buzz_discover"] = d[1]

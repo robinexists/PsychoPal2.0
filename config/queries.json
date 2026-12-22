@@ -104,6 +104,8 @@
   "anchored_min_profile_sim": 0.06,
   "_anchored_note": "Profile-anchored groups (neuroscience, biological psychiatry) only keep papers from anchor_venues whose TF-IDF similarity to Claudio's profile (own papers + likes) is at least this.",
   "case_report_penalty": -4.0,
+  "preclinical_penalty": -2.5,
+  "_preclinical_note": "Animal and in vitro studies (scoring.is_preclinical) rank this much lower than human studies. The best ones that miss the cut are checked for Bluesky/Hacker News buzz and shown as Being discussed cards if people are talking about them (settings: preclinical_buzz_*).",
   "weak_review_penalty": -4.0,
   "nonhuman_tool_penalty": -4.0,
   "why_near_min_sim": 0.12,
