@@ -1,1 +1,1 @@
-window.PP_CONFIG={"repo": "AlternativeStates/PsychoPal", "title": "PsychoPal", "site_url": "https://alternativestates.github.io/PsychoPal/"};
+window.PP_CONFIG={"repo": "robinexists/PsychoPal2.0", "title": "PsychoPal", "site_url": "https://robinexists.github.io/PsychoPal2.0/"};

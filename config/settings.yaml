@@ -1,8 +1,8 @@
 # PsychoPal settings. Edit freely; every value has a safe default in code.
 
 site_title: PsychoPal
-site_url: "https://alternativestates.github.io/PsychoPal/"   # GitHub Pages address (lower-case user name)
-github_repo: "AlternativeStates/PsychoPal"     # used by sync.js for likes/saves across devices
+site_url: "https://robinexists.github.io/PsychoPal2.0/"   # GitHub Pages address (lower-case user name)
+github_repo: "robinexists/PsychoPal2.0"     # used by sync.js for likes/saves across devices
 
 # Papers
 papers_total: 25            # papers per weekly edition
@@ -47,7 +47,7 @@ tool_releases_max: 6        # max new software releases per week
 # and sweep below). On, it needs the ANTHROPIC_API_KEY secret on GitHub. Expected cost about $3-4 a year, mostly the monthly sweep.
 # Any Claude failure falls back to the scripted behaviour for that run and is retried the next week.
 llm:
-  enabled: true             # switched on 2026-11-17 after the key check said OK
+  enabled: false            # off: no ANTHROPIC_API_KEY on this fork yet
   monthly_budget_usd: 1.00  # soft cap: once this month's Claude spend (state/runs.jsonl + state/sweeps.jsonl) reaches it, everything
                             # falls back to scripted text until the 1st. Set the hard cap as a spend limit in the Anthropic Console.
   key_expires: 2026-12-16   # expiry date of the ANTHROPIC_API_KEY (this one: 1 month): the feed shows a warning 3 weeks before
