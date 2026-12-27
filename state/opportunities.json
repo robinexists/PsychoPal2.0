@@ -3,28 +3,28 @@
   "funding:wellcome-early-career": {
    "hash": "e03652d9d01e",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-b884feb9df",
    "extracted": true
   },
   "funding:wellcome-career-development": {
    "hash": "2f529aeb7a3a",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-ba6c93efac",
    "extracted": true
   },
   "funding:mrc-cda": {
    "hash": "4452d271f044",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-ea51702fcb",
    "extracted": true
   },
   "funding:ukri-flf": {
    "hash": "d915294c34aa",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "deadline": "2027-02-16",
    "card_id": "fu-08fe98c05b",
    "extracted": true
@@ -32,7 +32,7 @@
   "funding:royal-society-urf": {
    "hash": "beacceb4f247",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-f282aa43ec",
    "extracted": true
   },
@@ -53,21 +53,21 @@
   "funding:msca-pf": {
    "hash": "66917941c063",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-ec431b8dba",
    "extracted": true
   },
   "funding:erc-starting": {
    "hash": "2058701e18ce",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-b9ee714b98",
    "extracted": true
   },
   "funding:embo-postdoc": {
    "hash": "2539100f62de",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "deadline": "2027-01-22",
    "card_id": "fu-b539feeeb4",
    "extracted": true
@@ -75,119 +75,119 @@
   "funding:hfsp-postdoc": {
    "hash": "9cb3cf763b99",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-2cfaef6ade",
    "extracted": true
   },
   "funding:bbrf-young-investigator": {
    "hash": "2c3dde509d4f",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-7e2d869eec",
    "extracted": true
   },
   "funding:heffter": {
    "hash": "6d4f677005cf",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-25c299a260",
    "extracted": true
   },
   "funding:wellcome-mental-health": {
    "hash": "f402dd176c4f",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-c1b3c95548",
    "extracted": true
   },
   "funding:imperial-icrf": {
    "hash": "710af92f0052",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-f827b6e715",
    "extracted": true
   },
   "funding:imperial-funding-opps": {
    "hash": "1e9fa6c178c9",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "fu-c006946263",
    "extracted": true
   },
   "conference:psychedelic-science": {
    "hash": "84fb83d64b43",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-4d68ae947e",
    "extracted": true
   },
   "conference:insight": {
    "hash": "d78fa95a3eaa",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-5dd07aa8fc",
    "extracted": true
   },
   "conference:icpr": {
    "hash": "5a852f3e8be0",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-2a20826763",
    "extracted": true
   },
   "conference:assc": {
    "hash": "759b9dd968d6",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-a7afa2df31",
    "extracted": true
   },
   "conference:ohbm": {
    "hash": "76d06d2a2715",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-d673dfe022",
    "extracted": true
   },
   "conference:ipeg": {
    "hash": "b5ab3f7aa12e",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-c68d452fd0",
    "extracted": true
   },
   "conference:nrm": {
    "hash": "8dbcea3f49ac",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-8b46676562",
    "extracted": true
   },
   "conference:brainpet": {
    "hash": "5b1859c8cff7",
    "hash_week": "2026-W46",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-ae6049fbf7",
    "extracted": true
   },
   "conference:ecnp": {
    "hash": "a19163e388bb",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-fd250a4a9b",
    "extracted": true
   },
   "conference:cinp": {
    "hash": "c6c56906a3d4",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-16a4a76c12",
    "extracted": true
   },
   "conference:acnp": {
    "hash": "42934dab37a9",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "deadline": "2026-11-19",
    "card_id": "co-45a15e9385",
    "extracted": true
@@ -195,42 +195,42 @@
   "conference:sobp": {
    "hash": "a9635fdce424",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-dfe0ee64a4",
    "extracted": true
   },
   "conference:bap": {
    "hash": "57ce4f34b52f",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-c46c3fe1b0",
    "extracted": true
   },
   "conference:breaking-convention": {
    "hash": "a6e056f24f59",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-efd4381f18",
    "extracted": true
   },
   "conference:fens": {
    "hash": "5d1ce0ec443e",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-c6705a7e23",
    "extracted": true
   },
   "conference:sfn": {
    "hash": "1298b28a484e",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-43941aaf8d",
    "extracted": true
   },
   "conference:ccn": {
    "hash": "eb2ea4270f57",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "deadline": "2027-02-04",
    "card_id": "co-c8ded0657f",
    "extracted": true
@@ -238,56 +238,56 @@
   "conference:cosyne": {
    "hash": "169fb2ad735d",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "co-2900527c4e",
    "extracted": true
   },
   "training:spm-course": {
    "hash": "8568c5ffd539",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-3d996d4215",
    "extracted": true
   },
   "training:fsl-course": {
    "hash": "0b37c8317f73",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-52be515346",
    "extracted": true
   },
   "training:fieldtrip-workshops": {
    "hash": "c7b6caf2d726",
    "hash_week": "2026-W51",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-7573978dd2",
    "extracted": true
   },
   "training:eeglab-workshops": {
    "hash": "6098d139a7ba",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-03d039551f",
    "extracted": true
   },
   "training:tms-eeg-summer-school": {
    "hash": "c6eabeaf7d5e",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-3a91f178dc",
    "extracted": true
   },
   "training:neuromatch": {
    "hash": "ee7514f2af2e",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-d6306859c4",
    "extracted": true
   },
   "training:cpc-zurich": {
    "hash": "63278dcdd638",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-f96725dc9f",
    "extracted": true
   },
@@ -301,14 +301,14 @@
   "training:brainhack": {
    "hash": "915f533c0426",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-7708b04241",
    "extracted": true
   },
   "training:turku-pet-course": {
    "hash": "1d20ce67e9ba",
    "hash_week": "2026-W45",
-   "seen": "2026-12-22",
+   "seen": "2026-12-27",
    "card_id": "tr-c51d1a408f",
    "extracted": true
   }

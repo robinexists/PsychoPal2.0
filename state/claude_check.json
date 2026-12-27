@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-27",
  "status": "off",
  "result": "OFF: Claude is switched off (llm.enabled: false) and no ANTHROPIC_API_KEY is set; cards use scripted summaries."
 }
