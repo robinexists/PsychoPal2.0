@@ -160,6 +160,9 @@ The `deploy` job shows the site address.
   2. On GitHub: *Only select repositories* › **PsychoPal**, *Contents: Read and write*, 366 days › **Generate token**.
   3. Paste the token in the app › **Test & connect**.
   4. Do this once per device. The run summary then shows "Preferences: N liked / …".
+- **▶ Build now** (circular-arrow button at the top of the feed, or in sync settings) starts the weekly build on GitHub, the same as
+  **Run workflow**. It uses the sync key, which needs **Actions: Read and write** as well as Contents (the pre-filled token page asks
+  for both). A build always rebuilds the latest week; the new edition appears after about 5–10 minutes.
 - Fill in `config/profile.yaml` (PhD date, nationality, recent countries) so fellowships you can't apply for are hidden.
 
 ### G. Laptop nudge (already set up on Claudio's laptop; nothing to do)

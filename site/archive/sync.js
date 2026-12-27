@@ -86,7 +86,8 @@ addEventListener("online",()=>tok()&&schedule(500));
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(status==="pending"){clearTimeout(timer);syncNow()}}else if(tok())schedule(300)});
 addEventListener("pagehide",()=>{if(status==="pending")syncNow()});
 // ---- UI: status pill + Connect dialog ----
-const CSS=`#pp-sync{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;font:12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--panel,#fff);border:1px solid var(--line,#ddd);color:var(--mut,#555);padding:6px 11px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+const CSS=`#pp-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(56px + env(safe-area-inset-bottom));z-index:60;max-width:min(92vw,520px);padding:10px 14px;border-radius:10px;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--panel,#fff);color:var(--tx,#111);border:1px solid var(--line,#ddd);box-shadow:0 6px 24px rgba(0,0,0,.15)}#pp-toast.ok{border-color:#2f8a4b}#pp-toast.bad{border-color:#c2412d}#pp-toast a{color:var(--accent,#6d4bd8)}
+#pp-sync{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;font:12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--panel,#fff);border:1px solid var(--line,#ddd);color:var(--mut,#555);padding:6px 11px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 #pp-sync:hover{color:var(--tx,#111)}#pp-sync i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#8a9097;vertical-align:0}
 #pp-sync.synced i{background:#2f8a4b}#pp-sync.pending i,#pp-sync.syncing i{background:#d9a21b}#pp-sync.offline i{background:#4a90d9}#pp-sync.error i{background:#c2412d}
 #pp-sd{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
@@ -99,18 +100,18 @@ const LABEL={nokey:"local only · connect sync",pending:"changes pending",syncin
 let pill,dlg;
 const ago=t=>{if(!t)return"never";const s=(Date.now()-t)/1000;return s<60?"just now":s<3600?Math.round(s/60)+" min ago":new Date(t).toLocaleString()};
 function paint(){if(!pill)return;pill.className=status;pill.innerHTML=`<i></i>${LABEL[status]||status}`;pill.title=(detail?detail+" · ":"")+"Last synced: "+ago(meta.synced)+" · click for sync settings";if(dlg&&dlg.style.display==="flex")fill()}
-const NEWTOKEN="https://github.com/settings/personal-access-tokens/new?name=PsychoPal+sync&description="+encodeURIComponent("PsychoPal: sync likes/saves. Only the PsychoPal repo, Contents read+write.")+(OWNER?"&target_name="+encodeURIComponent(OWNER):"")+"&expires_in=366&contents=write";
+const NEWTOKEN="https://github.com/settings/personal-access-tokens/new?name=PsychoPal+sync&description="+encodeURIComponent("PsychoPal: sync likes/saves and start builds. Only the PsychoPal repo, Contents + Actions read+write.")+(OWNER?"&target_name="+encodeURIComponent(OWNER):"")+"&expires_in=366&contents=write&actions=write";
 function fill(){const t=tok(),b=dlg.querySelector(".bx");
  if(!REPO){b.innerHTML=`<h2>⇅ Sync my marks across devices</h2><p>Sync is not set up yet: put your repository name (e.g. <code>yourname/PsychoPal</code>) in <code>config/settings.yaml</code> → <code>github_repo</code>; the next weekly run enables it. Until then, likes and saves stay in this browser.</p><button data-a="close">Close</button>`;return}
  b.innerHTML=`<h2>⇅ Sync my marks across devices</h2>
  <p class="m">Repo: <a href="https://github.com/${REPO}/blob/${BRANCH}/${PATH}" target="_blank" rel="noopener">${REPO}</a> · branch <b>${BRANCH}</b> · file ${PATH}<br>Status: <b>${LABEL[status]||status}</b>${detail?" · "+detail:""} · last synced ${ago(meta.synced)}</p>
  <p style="font-size:14px">Your likes, hides, saves and read marks are saved to that file, so every device sees the same marks and the weekly run learns what you like. Your key stays in <b>this browser only</b>; it is never written to the repo or a link. The repo is public, so marked item ids are visible to anyone who looks.</p>
- ${t?`<p class="ok">✓ Connected on this device (key …${t.slice(-4)}).</p><button class="pri" data-a="now">Sync now</button><button data-a="test">Test key</button><button data-a="off">Disconnect this device</button>`:
+ ${t?`<p class="ok">✓ Connected on this device (key …${t.slice(-4)}).</p><button class="pri" data-a="now">Sync now</button><button data-a="build">▶ Build now</button><button data-a="test">Test key</button><button data-a="off">Disconnect this device</button>`:
  `<b>Connect this device</b> (once per browser / device)
  <ol><li>On GitHub, open <a href="${NEWTOKEN}" target="_blank" rel="noopener">this pre-filled new-token page</a> (or: profile picture › <b>Settings</b> › <b>Developer settings</b> › <b>Personal access tokens</b> › <b>Fine-grained tokens</b> › <b>Generate new token</b>).</li>
  <li>Token name: e.g. "PsychoPal sync". <b>Expiration</b>: pick one (e.g. 1 year); you'll redo this step when it expires.</li>
  <li><b>Resource owner</b>: ${OWNER||"you"}. <b>Repository access</b>: <b>Only select repositories</b> › <b>${RNAME}</b>.</li>
- <li><b>Permissions</b> › Repository permissions › <b>Contents</b>: <b>Read and write</b> (Metadata: read is added automatically). Nothing else.</li>
+ <li><b>Permissions</b> › Repository permissions › <b>Contents</b>: <b>Read and write</b>, and <b>Actions</b>: <b>Read and write</b> (for the ▶ Build now button). Metadata: read is added automatically. Nothing else.</li>
  <li><b>Generate token</b>, copy it (starts <code>github_pat_</code>) and paste it below. You can reuse the same token on your other devices, or make one per device.</li></ol>
  <input id="pp-tk" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><button class="pri" data-a="save">Test &amp; connect</button>`}
  <button data-a="close">Close</button><div class="msg" id="pp-msg"></div>
@@ -121,20 +122,37 @@ function msg(h,c){const m=document.getElementById("pp-msg");if(m){m.className="m
 async function act(a){const t=tok();
  if(a==="close"){dlg.style.display="none";return}
  if(a==="now"){await syncNow();msg(status==="synced"?"Synced.":"Status: "+(LABEL[status]||status)+(detail?" · "+detail:""),status==="synced"?"ok":"bad");return}
+ if(a==="build"){msg("Starting the build…");const r=await build();msg(r.html,r.ok?"ok":"bad");return}
  if(a==="off"){ls.del(TK);setStatus("nokey");fill();msg("Disconnected. Your marks stay in this browser. Delete the token on GitHub too if you no longer need it.","ok");return}
  if(a==="test"||a==="save"){const k=a==="save"?(document.getElementById("pp-tk").value||"").trim():t;if(!k){msg("Paste a token first.","bad");return}
   msg("Testing…");try{const j=await test(k);const w=!j.permissions||j.permissions.push;
    if(a==="save"){ls.set(TK,k);fill();await syncNow()}
    msg(`✓ Key works for <b>${j.full_name}</b>${w?"":" (but GitHub reports no write access: set Contents to Read and write)"}. ${a==="save"?"Status: "+(LABEL[status]||status)+(detail?" · "+detail:""):""}`,w?"ok":"bad")}
   catch(e){msg(e.status===401?"GitHub rejected this key (typo, expired or revoked).":e.status===404||e.status===403?"This key can't see "+REPO+". Under Repository access choose Only select repositories › "+RNAME+", and Contents: Read and write.":"Couldn't reach GitHub ("+e.message+"). Check your connection.","bad")}}}
+const RUNS=`https://github.com/${REPO}/actions/workflows/weekly.yml`;
+async function build(){const t=tok();
+ if(!REPO||!t)return{ok:false,need:true,html:"Connect sync first (▶ needs your GitHub key on this device)."};
+ try{const r=await fetch(`${API}/repos/${REPO}/actions/workflows/weekly.yml/dispatches`,{method:"POST",headers:{...hdr(t),"Content-Type":"application/json"},body:JSON.stringify({ref:"main"}),cache:"no-store"});
+  if(r.status===204)return{ok:true,html:`✓ Build started. The new edition appears in about 5–10 minutes; pull to reload then. <a href="${RUNS}" target="_blank" rel="noopener">Watch it on GitHub</a>.`};
+  if(r.status===401)return{ok:false,html:"GitHub rejected your key (expired or revoked). Open sync settings and connect a new one."};
+  if(r.status===403||r.status===404)return{ok:false,html:`Your key can't start builds yet. Make a new key with <b>Actions: Read and write</b> as well as Contents (sync settings › Disconnect, then connect again), or use <a href="${RUNS}" target="_blank" rel="noopener">Run workflow on GitHub</a>.`};
+  return{ok:false,html:`GitHub said HTTP ${r.status}. Try <a href="${RUNS}" target="_blank" rel="noopener">Run workflow on GitHub</a>.`}}
+ catch(e){return{ok:false,html:"Couldn't reach GitHub ("+e.message+"). Check your connection."}}}
+let toastEl;function toast(h,ok){if(!toastEl){toastEl=document.createElement("div");toastEl.id="pp-toast";toastEl.setAttribute("role","status");document.body.appendChild(toastEl)}
+ toastEl.className=ok?"ok":"bad";toastEl.innerHTML=h;toastEl.style.display="block";clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.style.display="none",ok?9000:14000)}
+async function buildClick(e){e.preventDefault();const b=e.currentTarget;
+ if(!tok()){ui();open();msg("▶ Build now uses your GitHub key: connect this device first (with Contents <b>and</b> Actions: Read and write).","bad");return}
+ if(!confirm("Start a new build of this week's edition on GitHub? It takes about 5–10 minutes."))return;
+ b.disabled=true;const r=await build();b.disabled=false;toast(r.html,r.ok)}
 function open(){dlg.style.display="flex";fill()}
 function ui(){if(pill)return;const s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s);
  pill=document.createElement("button");pill.id="pp-sync";pill.type="button";pill.addEventListener("click",open);document.body.appendChild(pill);
  dlg=document.createElement("div");dlg.id="pp-sd";dlg.innerHTML='<div class="bx" role="dialog" aria-label="Sync settings"></div>';document.body.appendChild(dlg);
  dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.style.display="none";return}const b=e.target.closest("[data-a]");if(b)act(b.dataset.a)});
- document.querySelectorAll("[data-sync-open]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();open()}));paint()}
+ document.querySelectorAll("[data-sync-open]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();open()}));
+ document.querySelectorAll("[data-build]").forEach(el=>el.addEventListener("click",buildClick));paint()}
 // ---- public API ----
-window.PPSync={on(key,fn){(subs[key]=subs[key]||[]).push(fn)},syncNow,open:()=>{ui();open()},status:()=>status,_t:{flat,unflat,track,mergeIn,meta:()=>meta}};
+window.PPSync={on(key,fn){(subs[key]=subs[key]||[]).push(fn)},syncNow,build,open:()=>{ui();open()},status:()=>status,_t:{flat,unflat,track,mergeIn,meta:()=>meta}};
 track();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ui);else ui();
 if(tok()&&REPO)setTimeout(syncNow,50);

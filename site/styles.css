@@ -27,6 +27,9 @@ button{font-family:inherit}
 .brand .wk{font-size:13px;color:var(--mut);margin-left:auto;white-space:nowrap}
 .brand .ib{border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:10px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .brand .ib svg{width:18px;height:18px}
+.brand .ib{flex:none}
+.brand .ib[disabled]{opacity:.5;cursor:wait}
+.brand .wk{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
